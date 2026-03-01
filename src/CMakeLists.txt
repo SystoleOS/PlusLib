@@ -56,6 +56,12 @@ SET(PLUSLIB_QT_COMPONENTS "" CACHE INTERNAL "" FORCE)
 # Use IGSIO
 FIND_PACKAGE(IGSIO REQUIRED NO_MODULE)
 
+# vtkAddon is required transitively: igsioVideoFrame.h (part of the
+# installed IGSIO headers) includes <vtkStreamingVolumeFrame.h> from
+# vtkAddon.  IGSIO's cmake config does not propagate this include dir.
+FIND_PACKAGE(vtkAddon REQUIRED NO_MODULE)
+INCLUDE_DIRECTORIES(${vtkAddon_INCLUDE_DIRS})
+
 # --------------------------------------------------------------------------
 # Options
 OPTION(BUILD_SHARED_LIBS "Build with shared libraries." ${VTK_BUILD_SHARED_LIBS} ${ITK_BUILD_SHARED_LIBS})

@@ -157,7 +157,9 @@ IF(@PLUS_USE_OvrvisionPro@)
 ENDIF()
 
 IF(@PLUS_BUILD_WIDGETS@)
-  SET(PLUSLIB_WIDGETS_QRC @PLUSLIB_WIDGETS_QRC@)
+  # Use install-relative path rather than baking in the build-tree location.
+  # PLUSLIB_INSTALL_PATH is computed at the top of this file from CMAKE_CURRENT_LIST_FILE.
+  SET(PLUSLIB_WIDGETS_QRC "${PLUSLIB_INSTALL_PATH}/@PLUSLIB_SHARE_INSTALL@/PlusWidgets.qrc")
 ENDIF()
 
 IF(@PLUS_USE_NDI@)

@@ -25,6 +25,12 @@ SET(_Qt_resource ${PROJECT_NAME}.qrc)
 SET(PLUSLIB_WIDGETS_QRC ${CMAKE_CURRENT_SOURCE_DIR}/${_Qt_resource} CACHE STRING "Location of the PlusWidgets qrc file" FORCE)
 MARK_AS_ADVANCED(PLUSLIB_WIDGETS_QRC)
 
+# Generate ui_*.h headers into CMAKE_CURRENT_BINARY_DIR so they can be
+# installed alongside public headers.  AUTOUIC generates them too (into
+# _autogen/include/), but that path is an implementation detail of AUTOUIC
+# and cannot be relied upon for installation.
+QT5_WRAP_UI(${PROJECT_NAME}_INSTALLABLE_UI_HDRS ${${PROJECT_NAME}_UI_SRCS})
+
 # --------------------------------------------------------------------------
 # Build the library
 SET(${PROJECT_NAME}_LIBS 
@@ -59,8 +65,9 @@ ENDIF()
 GENERATE_EXPORT_DIRECTIVE_FILE(${PROJECT_NAME})
 ADD_LIBRARY(${PROJECT_NAME}
   ${${PROJECT_NAME}_SRCS}
-  ${${PROJECT_NAME}_HDRS} 
-  ${${PROJECT_NAME}_UI_SRCS} 
+  ${${PROJECT_NAME}_HDRS}
+  ${${PROJECT_NAME}_UI_SRCS}
+  ${${PROJECT_NAME}_INSTALLABLE_UI_HDRS}
   ${_Qt_resource}
   )
 SET_TARGET_PROPERTIES(${PROJECT_NAME} PROPERTIES 
@@ -85,6 +92,16 @@ SET(vcProj_${PROJECT_NAME} ${PROJECT_NAME};${PlusLib_BINARY_DIR}/src/PlusWidgets
 # Install
 #
 PlusLibInstallLibrary(${PROJECT_NAME} ${PROJECT_NAME})
+INSTALL(FILES ${CMAKE_CURRENT_SOURCE_DIR}/${_Qt_resource}
+  DESTINATION "${PLUSLIB_SHARE_INSTALL}"
+  COMPONENT Development)
+INSTALL(FILES ${${PROJECT_NAME}_INSTALLABLE_UI_HDRS}
+  DESTINATION "${PLUSLIB_INCLUDE_INSTALL}"
+  COMPONENT Development)
+INSTALL(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/Resources
+  DESTINATION "${PLUSLIB_SHARE_INSTALL}"
+  COMPONENT Development
+  FILES_MATCHING PATTERN "*.png")
 
 # --------------------------------------------------------------------------
 # Testing
