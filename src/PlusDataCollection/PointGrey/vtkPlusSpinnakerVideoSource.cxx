@@ -1,3 +1,4 @@
+#include <iostream>
 /*=Plus=header=begin======================================================
 Program: Plus
 Copyright (c) Laboratory for Percutaneous Surgery. All rights reserved.
@@ -696,7 +697,7 @@ PlusStatus vtkPlusSpinnakerVideoSource::InternalUpdate()
     Spinnaker::ImagePtr pResultImage = this->Internal->CameraPtr->GetNextImage();
     if (pResultImage->IsIncomplete())
     {
-      cout << "Image incomplete with image status " << pResultImage->GetImageStatus() << "..." << endl << endl;
+      std::cout << "Image incomplete with image status " << pResultImage->GetImageStatus() << "..." << endl << endl;
     }
 
     // Convert image from PointGrey to correct image type

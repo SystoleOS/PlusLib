@@ -923,7 +923,7 @@ void PlusFidSegmentation::DilateCircle(PlusFidSegmentation::PixelType* dest, Plu
       sr_exist[si] = true, n++;
     }
   }
-  //cout << "shift_exist: " << n << endl;
+  //std::cout << "shift_exist: " << n << endl;
 
   PlusCoordinate2D* newDots = new PlusCoordinate2D[slen];
   PlusCoordinate2D* oldDots = new PlusCoordinate2D[slen];

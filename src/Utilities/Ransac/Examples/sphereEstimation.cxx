@@ -1,3 +1,4 @@
+#include <iostream>
 #include <fstream>
 #include "RANSAC.h"
 #include "RandomNumberGenerator.h"

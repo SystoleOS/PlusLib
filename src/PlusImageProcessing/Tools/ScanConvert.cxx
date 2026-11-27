@@ -1,3 +1,4 @@
+#include <iostream>
 #include "PlusConfigure.h"
 #include "igsioTrackedFrame.h"
 #include "vtkSmartPointer.h"

@@ -1,3 +1,4 @@
+#include <iostream>
 #include "SEIDrv.h"
 #include <string>
 #include <Windows.h> // for QueryDosDevice
